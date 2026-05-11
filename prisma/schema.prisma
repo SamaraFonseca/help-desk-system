@@ -1,0 +1,78 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "sqlite"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  role          String    @default("admin")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Ticket {
+  id          String   @id @default(cuid())
+  protocolo   String   @unique
+  nome        String
+  email       String
+  cpfCnpj     String
+  tipo        String
+  descricao   String  
+  status      String   @default("Aberto")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  history     TicketHistory[]
+  attachments TicketAttachment[]
+
+  @@index([status])
+  @@index([tipo])
+  @@index([cpfCnpj])
+  @@index([createdAt])
+}
+
+model TicketCounter {
+  year    Int @id
+  counter Int @default(0)
+}
+
+/// Registro de auditoria para cada alteração relevante em um chamado
+/// (ex.: alteração de status). Mantém histórico imutável para compliance.
+model TicketHistory {
+  id          String   @id @default(cuid())
+  ticketId    String
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  action      String   // "status_change" | "created" | "attachment_added"
+  fromValue   String?
+  toValue     String?
+  actorName   String?
+  actorEmail  String?
+  note        String?  
+  createdAt   DateTime @default(now())
+
+  @@index([ticketId])
+  @@index([createdAt])
+}
+
+/// Arquivos anexados a um chamado (PDF/JPG/PNG).
+/// Armazenamos apenas cloud_storage_path (chave no S3) — a URL é gerada sob demanda.
+model TicketAttachment {
+  id                String   @id @default(cuid())
+  ticketId          String
+  ticket            Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  fileName          String
+  mimeType          String
+  sizeBytes         Int
+  cloudStoragePath  String
+  isPublic          Boolean  @default(false)
+  createdAt         DateTime @default(now())
+
+  @@index([ticketId])
+}

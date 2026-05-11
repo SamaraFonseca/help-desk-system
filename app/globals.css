@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   FINTECH DARK THEME
+   - Background: #0B0B0B
+   - Card: #1A1A1A
+   - Accent (gold): #C8A96A
+   - Text: #FFFFFF / muted #B0B0B0
+   ========================================================================== */
+
+@layer base {
+  :root {
+    --background: 0 0% 4.3%;            /* #0B0B0B */
+    --foreground: 0 0% 100%;            /* #FFFFFF */
+
+    --card: 0 0% 10.2%;                 /* #1A1A1A */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 10.2%;              /* #1A1A1A */
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 38 42% 60%;              /* #C8A96A gold */
+    --primary-foreground: 0 0% 7%;      /* deep black for text on gold */
+
+    --secondary: 0 0% 14%;              /* #242424 chip bg */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 12%;                  /* subtle layer */
+    --muted-foreground: 0 0% 69%;       /* #B0B0B0 */
+
+    --accent: 38 42% 60%;               /* gold */
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 16%;                 /* #292929 */
+    --input: 0 0% 16%;
+    --ring: 38 42% 60%;                 /* gold focus */
+
+    --radius: 0.625rem;
+    --radius-sm: calc(0.625rem - 4px);
+    --radius-lg: calc(0.625rem + 4px);
+    --radius-full: 9999px;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 1px 3px 0 rgb(0 0 0 / 0.45);
+    --shadow-md: 0 6px 14px -2px rgb(0 0 0 / 0.5), 0 3px 6px -3px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 20px 40px -6px rgb(0 0 0 / 0.6), 0 8px 16px -6px rgb(0 0 0 / 0.45);
+
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+
+    /* Chart palette tuned for dark fintech */
+    --chart-1: 38 42% 60%;              /* gold */
+    --chart-2: 210 80% 60%;             /* electric blue */
+    --chart-3: 142 70% 45%;             /* green */
+    --chart-4: 0 70% 55%;               /* red */
+    --chart-5: 260 70% 65%;             /* violet */
+  }
+
+  /* Mirror values so any stray .dark class produces identical look */
+  .dark {
+    --background: 0 0% 4.3%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 10.2%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 10.2%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 38 42% 60%;
+    --primary-foreground: 0 0% 7%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 69%;
+
+    --accent: 38 42% 60%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 38 42% 60%;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 1px 3px 0 rgb(0 0 0 / 0.45);
+    --shadow-md: 0 6px 14px -2px rgb(0 0 0 / 0.5), 0 3px 6px -3px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 20px 40px -6px rgb(0 0 0 / 0.6), 0 8px 16px -6px rgb(0 0 0 / 0.45);
+
+    --chart-1: 38 42% 60%;
+    --chart-2: 210 80% 60%;
+    --chart-3: 142 70% 45%;
+    --chart-4: 0 70% 55%;
+    --chart-5: 260 70% 65%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background-color: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--primary) / 0.6);
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar */
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Hero background — subtle gold glow */
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 55% 45% at 50% -5%, hsl(38 50% 55% / 0.18), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 85% 10%, hsl(38 42% 60% / 0.1), transparent 65%),
+      radial-gradient(ellipse 40% 30% at 15% 15%, hsl(0 0% 100% / 0.03), transparent 60%);
+  }
+
+  .dark .hero-gradient {
+    background:
+      radial-gradient(ellipse 55% 45% at 50% -5%, hsl(38 50% 55% / 0.18), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 85% 10%, hsl(38 42% 60% / 0.1), transparent 65%),
+      radial-gradient(ellipse 40% 30% at 15% 15%, hsl(0 0% 100% / 0.03), transparent 60%);
+  }
+
+  /* Subtle gold glow utility (for premium highlights) */
+  .gold-glow {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.25),
+                0 10px 40px -10px hsl(var(--primary) / 0.3);
+  }
+
+  /* Thin gold divider */
+  .gold-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--primary) / 0.4),
+      transparent
+    );
+    height: 1px;
+  }
+}
